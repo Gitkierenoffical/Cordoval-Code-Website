@@ -3,5 +3,6 @@ export type PageMeta = {
   description: string;
   canonical: string;
   image: string;
+  imageAlt: string;
   siteName: string;
 };

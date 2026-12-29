@@ -1,9 +1,9 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 
 const inkLinkClass =
-  "rounded-full px-3 py-2 hover:bg-white/80 hover:text-[#0B1B4A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF]";
+  "inline-flex min-h-11 items-center rounded-full px-3 py-2 hover:bg-white/80 hover:text-[#0B1B4A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF]";
 const inverseLinkClass =
-  "rounded-full px-3 py-2 text-white/90 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "inline-flex min-h-11 items-center rounded-full px-3 py-2 text-white/90 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 type NavItem = {
   href: string;
@@ -39,11 +39,16 @@ export default function ResponsiveNav({ items, action, tone = "ink", expandAt = 
 
   useEffect(() => {
     if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
   return (
@@ -69,22 +74,30 @@ export default function ResponsiveNav({ items, action, tone = "ink", expandAt = 
         {open ? "Close" : "Menu"}
       </button>
       {open ? (
-        <nav
-          id={menuId}
-          aria-label="Primary"
-          className={`${panelClass} ${inverse ? "border-white/10 bg-[#0B1B4A]" : "border-[#0B1B4A]/8 bg-[#F4F0FF]"}`}
-        >
-          <ul className={`flex flex-col gap-1 text-base font-semibold ${inverse ? "text-white" : "text-[#0B1B4A]"}`}>
-            {items.map((item) => (
-              <li key={item.href}>
-                <a className={`${linkClass} block`} href={item.href} onClick={() => setOpen(false)}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          {action ? <div className="mt-4">{action}</div> : null}
-        </nav>
+        <>
+          <button
+            type="button"
+            className={`fixed inset-x-0 bottom-0 top-[4.25rem] z-30 bg-[#071433]/50 ${expandAt === "1100" ? "min-[1100px]:hidden" : "lg:hidden"}`}
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+          />
+          <nav
+            id={menuId}
+            aria-label="Primary"
+            className={`${panelClass} ${inverse ? "border-white/10 bg-[#0B1B4A]" : "border-[#0B1B4A]/8 bg-[#F4F0FF]"}`}
+          >
+            <ul className={`flex flex-col gap-1 text-base font-semibold ${inverse ? "text-white" : "text-[#0B1B4A]"}`}>
+              {items.map((item) => (
+                <li key={item.href}>
+                  <a className={`${linkClass} w-full`} href={item.href} onClick={() => setOpen(false)}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            {action ? <div className="mt-4">{action}</div> : null}
+          </nav>
+        </>
       ) : null}
     </>
   );

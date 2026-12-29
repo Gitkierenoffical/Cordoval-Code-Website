@@ -21,9 +21,11 @@ export function usePageMeta(meta: PageMeta) {
     setMeta("property", "og:description", meta.description);
     setMeta("property", "og:url", meta.canonical);
     setMeta("property", "og:image", meta.image);
+    setMeta("property", "og:image:alt", meta.imageAlt);
     setMeta("name", "twitter:title", meta.title);
     setMeta("name", "twitter:description", meta.description);
     setMeta("name", "twitter:image", meta.image);
+    setMeta("name", "twitter:image:alt", meta.imageAlt);
 
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {

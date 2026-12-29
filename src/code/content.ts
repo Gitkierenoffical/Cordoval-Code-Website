@@ -15,6 +15,7 @@ export const codeSeo: PageMeta = {
     "Cordoval Code is a free, open-source desktop AI coding app for Windows and Linux. Bring your own key. No Cordoval servers, no account, no telemetry.",
   canonical: `${CODE_ORIGIN}/`,
   image: `${CODE_ORIGIN}/cordoval.png`,
+  imageAlt: "Cordoval logo",
   siteName: "Cordoval Code",
 };
 
@@ -22,6 +23,9 @@ export const sourceRepo = "https://github.com/Gitkierenoffical/Cordoval-Code";
 export const sourceZip = "https://github.com/Gitkierenoffical/Cordoval-Code/archive/refs/heads/main.zip";
 export const cloneCommand = "git clone https://github.com/Gitkierenoffical/Cordoval-Code.git";
 export const issues = "https://github.com/Gitkierenoffical/Cordoval-Code/issues";
+export const contactEmail = "management@cordoval.co.uk";
+export const privacyHref = "https://www.cordoval.co.uk/privacy";
+export const termsHref = "https://www.cordoval.co.uk/terms";
 
 export type CodeScreenshot = {
   src: string;
@@ -46,6 +50,17 @@ export const hero = {
   download: "Download source (.zip)",
   github: "View on GitHub",
   cloneLabel: "or git clone",
+  builtBy: "Built by Kieren Day. Cordoval is an independent software brand in the UK.",
+} as const;
+
+export const trust = {
+  id: "trust",
+  items: [
+    { title: "Local first", body: "The app runs on your machine. Your project files stay there." },
+    { title: "Your own key", body: "The key stays in the OS keychain. It is never shown to the AI." },
+    { title: "You approve actions", body: "Shell commands, web fetches and writes outside the project ask first." },
+    { title: "Open source", body: "The full source is on GitHub under the MIT licence." },
+  ],
 } as const;
 
 export const features = {
@@ -79,7 +94,7 @@ export const features = {
     },
     {
       title: "Themes",
-      body: "37 themes.",
+      body: "37 colour themes, in light and dark.",
     },
   ],
 } as const;
@@ -102,6 +117,7 @@ export const privacy = {
   body: "OpenRouter is the default. You can also use OpenAI, Anthropic, Groq, Google Gemini, xAI, or any OpenAI-compatible endpoint.",
   keychain: "The key stays in the OS keychain and is never shown to the AI.",
   none: "No Cordoval servers. No account. No telemetry.",
+  policy: "Read the privacy policy",
 } as const;
 
 export const source = {
@@ -119,6 +135,14 @@ export const requirements = {
   items: ["Windows 10/11, x64", "A modern 64-bit Linux", "Node.js 22 or newer", "About 1 GB free disk for dependencies"],
 } as const;
 
+export const about = {
+  id: "about",
+  eyebrow: "Who is behind it",
+  title: "Built by Kieren Day.",
+  body: "Cordoval is an independent software brand in the UK. Cordoval Code is a free, open-source desktop app from that brand. The only public contact is management@cordoval.co.uk.",
+  emailLabel: "Email",
+} as const;
+
 export const faq = {
   id: "faq",
   title: "Questions",
@@ -127,6 +151,11 @@ export const faq = {
       question: "What is Cordoval Code?",
       answer:
         "A free, open-source desktop AI coding app from Cordoval, for Windows and Linux. It runs on Cordoval's own engine.",
+    },
+    {
+      question: "Who makes it?",
+      answer:
+        "Kieren Day. Cordoval is an independent software brand in the UK. Email management@cordoval.co.uk.",
     },
     {
       question: "Which systems can run it?",
@@ -182,10 +211,22 @@ export const codeNav = [
   { href: "#faq", label: "Questions" },
 ] as const;
 
+export const siteLinks = [
+  { href: "https://www.cordoval.co.uk", label: "www.cordoval.co.uk" },
+  { href: "https://code.cordoval.co.uk", label: "code.cordoval.co.uk" },
+  { href: "https://cofounder.cordoval.co.uk", label: "cofounder.cordoval.co.uk" },
+  { href: "https://labs.cordoval.co.uk", label: "labs.cordoval.co.uk" },
+  { href: "https://media.cordoval.co.uk", label: "media.cordoval.co.uk" },
+  { href: "https://book.cordoval.co.uk", label: "book.cordoval.co.uk" },
+] as const;
+
 export const codeFooter = {
   line: "Cordoval Code is a free, open-source desktop app from Cordoval.",
-  email: "management@cordoval.co.uk",
-  brandLabel: "cordoval.co.uk",
-  brandHref: "https://cordoval.co.uk/",
+  brandLine: "Cordoval, an independent software brand by Kieren Day.",
+  email: contactEmail,
+  contactLabel: "Contact",
   sourceLabel: "Source on GitHub",
+  privacyLabel: "Privacy",
+  termsLabel: "Terms",
+  copyright: "Copyright 2026 Cordoval. Built by Kieren Day.",
 } as const;

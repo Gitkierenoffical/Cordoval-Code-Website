@@ -29,4 +29,4 @@ The production build is static files in `dist/`.
 
 `vercel.json` permanently redirects `/code` to `/`, which is how the code host treats that path today. Other paths fall back to `index.html`, and the app then replaces the address with `/`.
 
-Links to the rest of Cordoval stay absolute. The footer link to the main site is [https://cordoval.co.uk/](https://cordoval.co.uk/). Privacy and terms are not hosted here; they live at [https://www.cordoval.co.uk/privacy](https://www.cordoval.co.uk/privacy) and [https://www.cordoval.co.uk/terms](https://www.cordoval.co.uk/terms).
+Links to the rest of Cordoval stay absolute. The footer links to [https://www.cordoval.co.uk](https://www.cordoval.co.uk), the other Cordoval sites, and the source repository. Privacy and terms are not hosted here; they live at [https://www.cordoval.co.uk/privacy](https://www.cordoval.co.uk/privacy) and [https://www.cordoval.co.uk/terms](https://www.cordoval.co.uk/terms).

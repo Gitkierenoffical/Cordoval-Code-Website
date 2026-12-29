@@ -220,7 +220,7 @@ body {
 }
 
 .faq-card[open] summary::after {
-  content: "–";
+  content: "-";
 }
 
 .chat-user,

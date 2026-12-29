@@ -12,8 +12,45 @@
   animation: none;
 }
 
+.code-card {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.code-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -24px rgba(11, 27, 74, 0.45);
+}
+
+.faq-item summary {
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  float: right;
+  content: "+";
+  color: #0a5cff;
+  font-weight: 800;
+}
+
+.faq-item[open] summary::after {
+  content: "-";
+}
+
 @media (prefers-reduced-motion: reduce) {
   .code-caret {
     animation: none;
+  }
+
+  .code-card,
+  .code-card:hover {
+    transform: none;
+    transition: none;
   }
 }
